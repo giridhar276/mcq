@@ -1,0 +1,35 @@
+[
+  {
+    "id": "Q1",
+    "question": "Which tag creates a hyperlink in HTML?",
+    "options": [
+      "<link>",
+      "<a>",
+      "<href>",
+      "<url>"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "Q2",
+    "question": "Inside which HTML element do we put the JavaScript?",
+    "options": [
+      "<javascript>",
+      "<script>",
+      "<js>",
+      "<code>"
+    ],
+    "answer": "B"
+  },
+  {
+    "id": "Q3",
+    "question": "Which method fetches a JSON file in the browser?",
+    "options": [
+      "readFile()",
+      "fs.get()",
+      "fetch()",
+      "getJSON()"
+    ],
+    "answer": "C"
+  }
+]

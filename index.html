@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MCQ Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <h1>MCQ Quiz</h1>
+
+    <div class="card" id="setup">
+      <label>
+        Your Name:
+        <input id="studentName" placeholder="Enter your name" />
+      </label>
+      <button id="startBtn">Start Quiz</button>
+      <p class="note">Tip: You can replace <code>questions.json</code> with your own file (same structure).</p>
+    </div>
+
+    <div class="card" id="loading" style="display:none;">Loading questions...</div>
+
+    <div class="card" id="quiz" style="display:none;">
+      <div id="questionText"></div>
+      <div id="options"></div>
+      <div class="nav">
+        <button id="prevBtn">Previous</button>
+        <button id="nextBtn">Next</button>
+        <button id="submitBtn" class="primary">Submit</button>
+      </div>
+      <div id="progress"></div>
+    </div>
+
+    <div class="card" id="result" style="display:none;">
+      <h2>Result</h2>
+      <p id="scoreLine"></p>
+      <div class="actions">
+        <button id="downloadCsvBtn">Download Responses (CSV)</button>
+        <button id="restartBtn">Restart</button>
+      </div>
+    </div>
+
+    <div class="card warn" id="error" style="display:none;">
+      <h3>Couldn’t load questions</h3>
+      <pre id="errorText"></pre>
+      <p>Make sure <code>questions.json</code> sits next to <code>index.html</code> on the server.</p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
