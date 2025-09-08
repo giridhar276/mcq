@@ -16,7 +16,7 @@
         <input id="studentName" placeholder="Enter your name" />
       </label>
       <button id="startBtn">Start Quiz</button>
-      <p class="note">Tip: You can replace <code>questions.json</code> with your own file (same structure).</p>
+      <p class="note">Replace <code>questions.json</code> with your own MCQs (same folder as this file).</p>
     </div>
 
     <div class="card" id="loading" style="display:none;">Loading questions...</div>
@@ -35,6 +35,7 @@
     <div class="card" id="result" style="display:none;">
       <h2>Result</h2>
       <p id="scoreLine"></p>
+      <div id="explanations"></div>
       <div class="actions">
         <button id="downloadCsvBtn">Download Responses (CSV)</button>
         <button id="restartBtn">Restart</button>
@@ -44,7 +45,7 @@
     <div class="card warn" id="error" style="display:none;">
       <h3>Couldn’t load questions</h3>
       <pre id="errorText"></pre>
-      <p>Make sure <code>questions.json</code> sits next to <code>index.html</code> on the server.</p>
+      <p>Ensure <code>questions.json</code> sits next to <code>index.html</code> on the server.</p>
     </div>
   </div>
 

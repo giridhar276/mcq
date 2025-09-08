@@ -1,35 +1,482 @@
 [
   {
-    "id": "Q1",
-    "question": "Which tag creates a hyperlink in HTML?",
-    "options": [
-      "<link>",
-      "<a>",
-      "<href>",
-      "<url>"
+    "id": "q1",
+    "question": "What does len([1, 2, 3]) return in Python?",
+    "choices": [
+      "2",
+      "3",
+      "['1','2','3']",
+      "An error"
     ],
-    "answer": "B"
+    "answerIndex": 1,
+    "explanation": "len() returns the number of items in a container; here the list has 3 items."
   },
   {
-    "id": "Q2",
-    "question": "Inside which HTML element do we put the JavaScript?",
-    "options": [
-      "<javascript>",
-      "<script>",
-      "<js>",
-      "<code>"
+    "id": "q2",
+    "question": "What is the type of {} in Python?",
+    "choices": [
+      "set",
+      "dict",
+      "tuple",
+      "list"
     ],
-    "answer": "B"
+    "answerIndex": 1,
+    "explanation": "An empty braces literal {} is a dictionary. An empty set is created with set()."
   },
   {
-    "id": "Q3",
-    "question": "Which method fetches a JSON file in the browser?",
-    "options": [
-      "readFile()",
-      "fs.get()",
-      "fetch()",
-      "getJSON()"
+    "id": "q3",
+    "question": "Which statement about sorted(lst) and lst.sort() is TRUE?",
+    "choices": [
+      "Both modify lst in place",
+      "sorted(lst) returns a new list; lst.sort() sorts in place",
+      "lst.sort() returns a new list; sorted(lst) modifies in place",
+      "Both return None"
     ],
-    "answer": "C"
+    "answerIndex": 1,
+    "explanation": "sorted(lst) returns a new sorted list, while list.sort() sorts the list in place and returns None."
+  },
+  {
+    "id": "q4",
+    "question": "What does range(1, 5) produce?",
+    "choices": [
+      "1, 2, 3",
+      "1, 2, 3, 4",
+      "1, 2, 3, 4, 5",
+      "0, 1, 2, 3, 4"
+    ],
+    "answerIndex": 1,
+    "explanation": "range(start, stop) goes up to but does not include stop: 1,2,3,4."
+  },
+  {
+    "id": "q5",
+    "question": "Which list matches list(range(2, 10, 2))?",
+    "choices": [
+      "[2, 4, 6, 8]",
+      "[2, 4, 6, 8, 10]",
+      "[2, 3, 4, 5]",
+      "[0, 2, 4, 6, 8]"
+    ],
+    "answerIndex": 0,
+    "explanation": "Start 2, step 2, stop 10 (exclusive) yields 2,4,6,8."
+  },
+  {
+    "id": "q6",
+    "question": "In a user-defined function, what happens if there is no return statement?",
+    "choices": [
+      "It returns 0",
+      "It returns None",
+      "It raises an exception",
+      "It returns the last expression automatically"
+    ],
+    "answerIndex": 1,
+    "explanation": "Python functions return None by default if no return statement is executed."
+  },
+  {
+    "id": "q7",
+    "question": "What does the *args parameter do in a function definition?",
+    "choices": [
+      "Collects keyword arguments into a dict",
+      "Collects extra positional arguments into a tuple",
+      "Creates default arguments",
+      "Makes the function return multiple values"
+    ],
+    "answerIndex": 1,
+    "explanation": "*args packs any extra positional arguments into a tuple."
+  },
+  {
+    "id": "q8",
+    "question": "Which is the correct way to define a function in Python?",
+    "choices": [
+      "function myfun(): pass",
+      "def myfun: pass",
+      "def myfun(): pass",
+      "fn myfun() -> None: pass"
+    ],
+    "answerIndex": 2,
+    "explanation": "Use def name(): to define a function."
+  },
+  {
+    "id": "q9",
+    "question": "Where is a function\u2019s docstring stored so that help() can display it?",
+    "choices": [
+      "__help__",
+      "__doc__",
+      "__str__",
+      "__repr__"
+    ],
+    "answerIndex": 1,
+    "explanation": "The docstring is stored in the function\u2019s __doc__ attribute."
+  },
+  {
+    "id": "q10",
+    "question": "Opening a file with mode 'w' will\u2026",
+    "choices": [
+      "Append to the file if it exists",
+      "Open read-only; error if missing",
+      "Truncate (overwrite) the file or create it if missing",
+      "Create only; error if the file exists"
+    ],
+    "answerIndex": 2,
+    "explanation": "'w' truncates if the file exists, otherwise creates a new file."
+  },
+  {
+    "id": "q11",
+    "question": "Which method reads the entire file into one string?",
+    "choices": [
+      "read()",
+      "readline()",
+      "readlines()",
+      "writelines()"
+    ],
+    "answerIndex": 0,
+    "explanation": "read() returns the whole file content as a single string."
+  },
+  {
+    "id": "q12",
+    "question": "What does file.writelines(['a\\n','b\\n']) do?",
+    "choices": [
+      "Writes 'ab' with newlines automatically added",
+      "Writes the list representation to the file",
+      "Writes each string as-is (no extra newlines added)",
+      "Raises a TypeError"
+    ],
+    "answerIndex": 2,
+    "explanation": "writelines() writes the strings exactly as given; you must include newlines yourself."
+  },
+  {
+    "id": "q13",
+    "question": "Why is 'with open(path) as f:' recommended for file I/O?",
+    "choices": [
+      "It makes the code run faster",
+      "It automatically closes the file even if errors occur",
+      "It disables exceptions inside the block",
+      "It reads the whole file automatically"
+    ],
+    "answerIndex": 1,
+    "explanation": "The with-statement uses a context manager that guarantees the file is closed on exit."
+  },
+  {
+    "id": "q14",
+    "question": "Which call reads all lines into a list of strings?",
+    "choices": [
+      "f.read()",
+      "f.readline()",
+      "f.readlines()",
+      "f.readinto()"
+    ],
+    "answerIndex": 2,
+    "explanation": "readlines() returns a list of lines including their newline characters."
+  },
+  {
+    "id": "q15",
+    "question": "Which statement about lambda in Python is TRUE?",
+    "choices": [
+      "lambda can contain multiple statements",
+      "lambda defines small anonymous functions with a single expression",
+      "lambda is faster than def in all cases",
+      "lambda automatically prints its result"
+    ],
+    "answerIndex": 1,
+    "explanation": "lambda defines an anonymous function restricted to a single expression."
+  },
+  {
+    "id": "q16",
+    "question": "Which example correctly uses lambda with sorted to sort words by length?",
+    "choices": [
+      "sorted(words, key=lambda w: len(w))",
+      "sorted(words, lambda w: len(w))",
+      "sorted(key=len(w) for w in words)",
+      "words.sort(key=len())"
+    ],
+    "answerIndex": 0,
+    "explanation": "sorted(words, key=lambda w: len(w)) supplies a key function returning each word\u2019s length."
+  },
+  {
+    "id": "q17",
+    "question": "In Paramiko, which method opens an SFTP session after connecting an SSHClient?",
+    "choices": [
+      "client.sftp()",
+      "client.open_sftp()",
+      "paramiko.sftp_open()",
+      "client.get_sftp_channel()"
+    ],
+    "answerIndex": 1,
+    "explanation": "Use client.open_sftp() to get an SFTPClient for file transfers."
+  },
+  {
+    "id": "q18",
+    "question": "What does client.exec_command(cmd) return in Paramiko?",
+    "choices": [
+      "A string with the output",
+      "A file object",
+      "A tuple (stdin, stdout, stderr)",
+      "Only stdout"
+    ],
+    "answerIndex": 2,
+    "explanation": "exec_command returns (stdin, stdout, stderr) streams."
+  },
+  {
+    "id": "q19",
+    "question": "Which Paramiko policy accepts unknown host keys automatically (not for production)?",
+    "choices": [
+      "paramiko.AcceptAll()",
+      "paramiko.AutoAddPolicy()",
+      "paramiko.TrustPolicy()",
+      "paramiko.AllowAnyKey()"
+    ],
+    "answerIndex": 1,
+    "explanation": "client.set_missing_host_key_policy(paramiko.AutoAddPolicy()) auto-adds unknown keys."
+  },
+  {
+    "id": "q20",
+    "question": "In ftplib, which method uploads a binary file?",
+    "choices": [
+      "retrbinary()",
+      "storbinary()",
+      "store()",
+      "put()"
+    ],
+    "answerIndex": 1,
+    "explanation": "Use storbinary('STOR filename', fileobj) to upload in binary mode; retrbinary downloads."
+  },
+  {
+    "id": "q21",
+    "question": "Which snippet logs in using ftplib?",
+    "choices": [
+      "ftp.login(user, passwd)",
+      "ftp.signin(user, passwd)",
+      "ftp.auth(user, passwd)",
+      "ftp.open(user, passwd)"
+    ],
+    "answerIndex": 0,
+    "explanation": "ftplib.FTP.login(user, passwd) authenticates the session."
+  },
+  {
+    "id": "q22",
+    "question": "Which function gets the current working directory?",
+    "choices": [
+      "os.whereami()",
+      "os.getcwd()",
+      "os.homedir()",
+      "os.pwd()"
+    ],
+    "answerIndex": 1,
+    "explanation": "os.getcwd() returns the absolute path of the current working directory."
+  },
+  {
+    "id": "q23",
+    "question": "How do you create nested directories if they don\u2019t exist?",
+    "choices": [
+      "os.mkdir(path, parents=True)",
+      "os.makedirs(path, exist_ok=True)",
+      "os.create(path, recursive=True)",
+      "os.mkdirp(path)"
+    ],
+    "answerIndex": 1,
+    "explanation": "os.makedirs(path, exist_ok=True) creates intermediate directories without error if they exist."
+  },
+  {
+    "id": "q24",
+    "question": "Which call is the most portable way to join directory and filename?",
+    "choices": [
+      "dir + '/' + name",
+      "os.path.join(dir, name)",
+      "f'{dir}/{name}'",
+      "dir.join(name)"
+    ],
+    "answerIndex": 1,
+    "explanation": "os.path.join handles path separators correctly across OSes."
+  },
+  {
+    "id": "q25",
+    "question": "random.random() returns\u2026",
+    "choices": [
+      "An int from 0 to 1 inclusive",
+      "A float in [0.0, 1.0)",
+      "A float in (0.0, 1.0]",
+      "A normally distributed float"
+    ],
+    "answerIndex": 1,
+    "explanation": "random.random() returns a float x such that 0.0 \u2264 x < 1.0."
+  },
+  {
+    "id": "q26",
+    "question": "random.randint(1, 3) can return which set of values?",
+    "choices": [
+      "{1, 2}",
+      "{1, 2, 3}",
+      "{0, 1, 2, 3}",
+      "{2, 3}"
+    ],
+    "answerIndex": 1,
+    "explanation": "randint(a, b) is inclusive at both ends, so 1, 2, or 3."
+  },
+  {
+    "id": "q27",
+    "question": "Which psutil call returns overall CPU usage percentage?",
+    "choices": [
+      "psutil.cpu()",
+      "psutil.cpu_percent()",
+      "psutil.cpu_usage()",
+      "psutil.cpu_load()"
+    ],
+    "answerIndex": 1,
+    "explanation": "psutil.cpu_percent(interval=None or seconds) returns CPU utilization as a percentage."
+  },
+  {
+    "id": "q28",
+    "question": "psutil.virtual_memory().total is measured in\u2026",
+    "choices": [
+      "bits",
+      "bytes",
+      "kilobytes",
+      "megabytes"
+    ],
+    "answerIndex": 1,
+    "explanation": "psutil reports memory sizes in bytes; you can convert to MB/GB as needed."
+  },
+  {
+    "id": "q29",
+    "question": "What does shutil.rmtree(path) do?",
+    "choices": [
+      "Removes a file",
+      "Removes an empty directory only",
+      "Recursively removes a directory tree",
+      "Moves a directory to trash"
+    ],
+    "answerIndex": 2,
+    "explanation": "shutil.rmtree() deletes a directory and all its contents recursively (use with care)."
+  },
+  {
+    "id": "q30",
+    "question": "Which math function returns the square root of 16?",
+    "choices": [
+      "math.root(16)",
+      "math.pow(16)",
+      "math.sqrt(16)",
+      "16 ** 0"
+    ],
+    "answerIndex": 2,
+    "explanation": "math.sqrt(16) is 4.0. (16 ** 0 is 1, not the root)."
+  },
+  {
+    "id": "q31",
+    "question": "What are math.floor(3.7) and math.ceil(3.2)?",
+    "choices": [
+      "3 and 3",
+      "3 and 4",
+      "4 and 3",
+      "4 and 4"
+    ],
+    "answerIndex": 1,
+    "explanation": "floor rounds down (3), ceil rounds up (4)."
+  },
+  {
+    "id": "q32",
+    "question": "platform.system() typically returns which of the following?",
+    "choices": [
+      "'Windows'/'Linux'/'Darwin'",
+      "'macOS'/'Ubuntu'/'Fedora'",
+      "'NT'/'POSIX'",
+      "A version number"
+    ],
+    "answerIndex": 0,
+    "explanation": "Common returns are 'Windows', 'Linux', or 'Darwin' (for macOS)."
+  },
+  {
+    "id": "q33",
+    "question": "platform.python_version() returns\u2026",
+    "choices": [
+      "A float like 3.12",
+      "A tuple like (3,12,0)",
+      "A string like '3.12.x'",
+      "An int build number"
+    ],
+    "answerIndex": 2,
+    "explanation": "It returns a string with the interpreter version, e.g., '3.12.5'."
+  },
+  {
+    "id": "q34",
+    "question": "In regex, re.match(pattern, text) differs from re.search(pattern, text) because\u2026",
+    "choices": [
+      "match() looks anywhere; search() only at start",
+      "match() only at start; search() anywhere",
+      "Both are identical",
+      "match() is case-insensitive by default"
+    ],
+    "answerIndex": 1,
+    "explanation": "match() anchors at the beginning; search() can find a match anywhere in the string."
+  },
+  {
+    "id": "q35",
+    "question": "What does re.findall(r\"\\d+\", \"a1b22c333\") return?",
+    "choices": [
+      "['a','b','c']",
+      "['1','22','333']",
+      "['\\d+']",
+      "['a1b22c333']"
+    ],
+    "answerIndex": 1,
+    "explanation": "findall returns all non-overlapping digit substrings: '1', '22', '333'."
+  },
+  {
+    "id": "q36",
+    "question": "Why are raw strings (r\"...\") often used in regex patterns?",
+    "choices": [
+      "They run faster",
+      "They allow backslashes without double-escaping",
+      "They enable multiline matching",
+      "They compile automatically"
+    ],
+    "answerIndex": 1,
+    "explanation": "Raw strings treat backslashes as literal characters, avoiding excessive escaping in patterns."
+  },
+  {
+    "id": "q37",
+    "question": "In a class, what is the purpose of the __init__ method?",
+    "choices": [
+      "It deletes the object",
+      "It initializes a new object\u2019s state",
+      "It is called when the object is printed",
+      "It turns a class into a module"
+    ],
+    "answerIndex": 1,
+    "explanation": "__init__ is the constructor that sets up initial attributes for each new instance."
+  },
+  {
+    "id": "q38",
+    "question": "Which statement about instance methods is TRUE?",
+    "choices": [
+      "They are defined outside the class",
+      "They require 'self' as the first parameter",
+      "They cannot access instance attributes",
+      "They cannot return values"
+    ],
+    "answerIndex": 1,
+    "explanation": "Instance methods are defined inside the class and conventionally take 'self' as the first parameter."
+  },
+  {
+    "id": "q39",
+    "question": "What is the result of 'Hello World'.lower()?",
+    "choices": [
+      "'Hello World'",
+      "'hello world'",
+      "'HELLO WORLD'",
+      "Raises an error"
+    ],
+    "answerIndex": 1,
+    "explanation": "The string method lower() returns a lowercase version of the string."
+  },
+  {
+    "id": "q40",
+    "question": "What is the difference between list.append(x) and list.extend(iterable)?",
+    "choices": [
+      "append adds multiple items; extend adds one",
+      "Both add items element-wise",
+      "append adds one object; extend adds each element from the iterable",
+      "Both replace the list"
+    ],
+    "answerIndex": 2,
+    "explanation": "append adds its argument as a single element; extend iterates over its argument and adds elements."
   }
 ]

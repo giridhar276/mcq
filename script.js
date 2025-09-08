@@ -1,12 +1,12 @@
-// Minimal client-only quiz that fetches questions.json from the same folder.
-// Works on GitHub Pages, Netlify, Cloudflare Pages, Vercel (static), etc.
-
+// Compatible quiz loader for both schemas:
+//   A) { id, question, options:[...], answer:'A' }
+//   B) { id, question, choices:[...], answerIndex:int, explanation?:string }
 const el = (id) => document.getElementById(id);
 
 const state = {
   student: "",
-  questions: [],
-  answers: {},        // {qid: "A"/"B"/...}
+  questions: [],     // normalized: {id, question, options, answer, explanation?}
+  answers: {},       // {qid: "A"/"B"/"...}
   idx: 0
 };
 
@@ -19,12 +19,33 @@ function show(viewId) {
 async function loadQuestions() {
   show("loading");
   try {
-    // no-store avoids stale caches on updates
     const res = await fetch("questions.json", { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status + " while fetching questions.json");
-    const data = await res.json();
-    if (!Array.isArray(data)) throw new Error("questions.json must be an array");
-    state.questions = data;
+    const raw = await res.json();
+    if (!Array.isArray(raw)) throw new Error("questions.json must be an array");
+
+    // Normalize to single internal shape expected by the renderer
+    state.questions = raw.map((q, i) => {
+      const options = Array.isArray(q.options) ? q.options
+                      : Array.isArray(q.choices) ? q.choices
+                      : [];
+      let answer = null;
+      if (typeof q.answer === "string") {
+        // Expect 'A' | 'B' | 'C' | 'D'...
+        answer = q.answer.trim().toUpperCase();
+      } else if (typeof q.answerIndex === "number" && q.answerIndex >= 0) {
+        // Convert 0-based index to A/B/C...
+        answer = String.fromCharCode(65 + q.answerIndex);
+      }
+      return {
+        id: q.id || `Q${i+1}`,
+        question: q.question || "",
+        options,
+        answer,
+        explanation: q.explanation || ""
+      };
+    });
+
     state.idx = 0;
     show("quiz");
     render();
@@ -38,12 +59,10 @@ function render() {
   const q = state.questions[state.idx];
   el("questionText").innerHTML = `<h3>${state.idx+1}. ${q.question}</h3>`;
 
-  const opts = q.options || [];
   const saved = state.answers[q.id] || null;
-
   const optionsDiv = el("options");
   optionsDiv.innerHTML = "";
-  opts.forEach((opt, i) => {
+  (q.options || []).forEach((opt, i) => {
     const letter = String.fromCharCode(65+i); // A,B,C...
     const wrapper = document.createElement("label");
     wrapper.className = "option";
@@ -69,11 +88,22 @@ function render() {
 function calcScore() {
   let correct = 0;
   for (const q of state.questions) {
-    if (state.answers[q.id] && q.answer && state.answers[q.id] === q.answer) {
-      correct++;
-    }
+    if (q.answer && state.answers[q.id] === q.answer) correct++;
   }
   return { correct, total: state.questions.length };
+}
+
+function showExplanations() {
+  const box = el("explanations");
+  box.innerHTML = "";
+  state.questions.forEach((q, i) => {
+    if (q.explanation) {
+      const div = document.createElement("div");
+      div.className = "expl";
+      div.textContent = `${i+1}. ${q.explanation}`;
+      box.appendChild(div);
+    }
+  });
 }
 
 function downloadCSV() {
@@ -85,7 +115,7 @@ function downloadCSV() {
     rows.push([now, state.student, q.id, q.question.replaceAll('"','""'), chosen, correct]);
   }
   const header = ["timestamp","student","qid","question","chosen","correct"];
-  const csv = [header, ...rows].map(r => r.map(v => `"${String(v)}"`).join(",")).join("\n");
+  const csv = [header, ...rows].map(r => r.map(v => `"${String(v)}"`).join(",")).join("\\n");
   const blob = new Blob([csv], {type: "text/csv"});
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
@@ -115,6 +145,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const {correct, total} = calcScore();
     el("scoreLine").textContent = `You scored ${correct} / ${total}.`;
     show("result");
+    showExplanations();
   });
 
   el("downloadCsvBtn").addEventListener("click", downloadCSV);
